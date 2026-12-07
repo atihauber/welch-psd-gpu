@@ -109,7 +109,7 @@ table > caption { break-after: avoid; break-inside: avoid; }
   code { font-size: 0.85em; }
   pre { overflow-x: auto; background: #f7f7f5; padding: 0.6em 0.8em; font-size: 0.85rem; line-height: 1.4; }
   pre code { font-size: inherit; }
-  table { font-size: 0.85rem; display: block; overflow-x: auto; width: auto; max-width: 100%; }
+  table { font-size: 0.85rem; display: block; overflow-x: auto; width: fit-content; max-width: 100%; margin: 1em auto; }
   table > caption { display: block; }
   th, td { padding: 4px 8px; }
   figure { margin: 1.5em 0; }
