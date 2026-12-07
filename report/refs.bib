@@ -1,0 +1,298 @@
+% References for the GPU course project report (pandoc citeproc, IEEE style).
+% Usage in the text: [@welch1967], several sources: [@merry2023; @chennamangalam2014].
+
+@article{welch1967,
+  author  = {Welch, Peter D.},
+  title   = {The use of fast {F}ourier transform for the estimation of power spectra: A method based on time averaging over short, modified periodograms},
+  journal = {IEEE Transactions on Audio and Electroacoustics},
+  volume  = {15},
+  number  = {2},
+  pages   = {70--73},
+  year    = {1967},
+  doi     = {10.1109/TAU.1967.1161901}
+}
+
+@article{bartlett1950,
+  author  = {Bartlett, M. S.},
+  title   = {Periodogram analysis and continuous spectra},
+  journal = {Biometrika},
+  volume  = {37},
+  number  = {1-2},
+  pages   = {1--16},
+  year    = {1950},
+  doi     = {10.1093/biomet/37.1-2.1}
+}
+
+@misc{scipy_welch,
+  author  = {{SciPy}},
+  title   = {scipy.signal.welch (v1.15.3), documentation},
+  url     = {https://docs.scipy.org/doc/scipy-1.15.3/reference/generated/scipy.signal.welch.html},
+  urldate = {2026-12-01}
+}
+
+@article{kwon2016psybog,
+  author  = {Kwon, Jonghoon and Lee, Jehyun and Lee, Heejo and Perrig, Adrian},
+  title   = {{PsyBoG}: A scalable botnet detection method for large-scale {DNS} traffic},
+  journal = {Computer Networks},
+  volume  = {97},
+  pages   = {48--73},
+  year    = {2016},
+  doi     = {10.1016/j.comnet.2015.12.008}
+}
+
+@article{ligo2020noise,
+  author  = {{LIGO Scientific Collaboration and Virgo Collaboration}},
+  title   = {A guide to {LIGO}-{V}irgo detector noise and extraction of transient gravitational-wave signals},
+  journal = {Classical and Quantum Gravity},
+  volume  = {37},
+  number  = {5},
+  pages   = {055002},
+  year    = {2020},
+  doi     = {10.1088/1361-6382/ab685e}
+}
+
+@misc{aburakhia2024,
+  author  = {Aburakhia, Sulaiman and Shami, Abdallah and Karagiannidis, George K.},
+  title   = {On the Intersection of Signal Processing and Machine Learning: A Use Case-Driven Analysis Approach},
+  year    = {2024},
+  eprint  = {2403.17181},
+  archiveprefix = {arXiv},
+  url     = {https://arxiv.org/abs/2403.17181}
+}
+
+@misc{cupyx_welch,
+  author  = {{CuPy}},
+  title   = {cupyx.scipy.signal.welch (v14.2.0), documentation},
+  url     = {https://docs.cupy.dev/en/stable/reference/generated/cupyx.scipy.signal.welch.html},
+  urldate = {2026-12-01}
+}
+
+@misc{cupyx_src,
+  author  = {{CuPy}},
+  title   = {cupyx/scipy/signal/: \_spectral.py and \_spectral\_impl.py (v14.2.0), source code},
+  howpublished = {GitHub},
+  url     = {https://github.com/cupy/cupy/tree/v14.2.0/cupyx/scipy/signal},
+  urldate = {2026-12-07}
+}
+
+@misc{cusignal_rsn,
+  author  = {{NVIDIA RAPIDS}},
+  title   = {{RSN} 32: Deprecation of {cuSignal}},
+  year    = {2023},
+  url     = {https://docs.nvidia.com/datascience/notices/rsn0032/},
+  urldate = {2026-12-07}
+}
+
+@misc{cufft,
+  author  = {{NVIDIA}},
+  title   = {{cuFFT} {API} Reference},
+  url     = {https://docs.nvidia.com/cuda/cufft/index.html},
+  urldate = {2026-12-01}
+}
+
+@article{merry2023,
+  author  = {Merry, Bruce},
+  title   = {Efficient channelization on a Graphics Processing Unit},
+  journal = {Journal of Astronomical Telescopes, Instruments, and Systems},
+  volume  = {9},
+  number  = {3},
+  pages   = {038001},
+  year    = {2023},
+  doi     = {10.1117/1.JATIS.9.3.038001}
+}
+
+@article{chennamangalam2014,
+  author  = {Chennamangalam, Jayanth and others},
+  title   = {A {GPU}-Based Wide-Band Radio Spectrometer},
+  journal = {Publications of the Astronomical Society of Australia},
+  volume  = {31},
+  pages   = {e048},
+  year    = {2014},
+  doi     = {10.1017/pasa.2014.43}
+}
+
+@article{williams2009roofline,
+  author  = {Williams, Samuel and Waterman, Andrew and Patterson, David},
+  title   = {Roofline: an insightful visual performance model for multicore architectures},
+  journal = {Communications of the ACM},
+  volume  = {52},
+  number  = {4},
+  pages   = {65--76},
+  year    = {2009},
+  doi     = {10.1145/1498765.1498785}
+}
+
+@misc{cuda_guide,
+  author  = {{NVIDIA}},
+  title   = {{CUDA} {C++} Programming Guide},
+  url     = {https://docs.nvidia.com/cuda/cuda-c-programming-guide/index.html},
+  urldate = {2026-12-01}
+}
+
+@misc{cuda_bestpractices,
+  author  = {{NVIDIA}},
+  title   = {{CUDA} {C++} Best Practices Guide},
+  url     = {https://docs.nvidia.com/cuda/cuda-c-best-practices-guide/index.html},
+  urldate = {2026-12-01}
+}
+
+@misc{numba_memory,
+  author  = {{Numba}},
+  title   = {Memory management (CUDA), documentation},
+  url     = {https://numba.readthedocs.io/en/stable/cuda/memory.html},
+  urldate = {2026-12-01}
+}
+
+@misc{numba_cai,
+  author  = {{Numba}},
+  title   = {{CUDA} Array Interface, documentation},
+  url     = {https://numba.readthedocs.io/en/stable/cuda/cuda_array_interface.html},
+  urldate = {2026-12-01}
+}
+
+@misc{cupy_stream,
+  author  = {{CuPy}},
+  title   = {cupy.cuda.Stream, documentation},
+  url     = {https://docs.cupy.dev/en/stable/reference/generated/cupy.cuda.Stream.html},
+  urldate = {2026-12-01}
+}
+
+@misc{so_cupy_streams,
+  author  = {{Stack Overflow}},
+  title   = {How to properly use {CuPy} streams},
+  url     = {https://stackoverflow.com/questions/64581056/how-to-properly-use-cupy-streams},
+  urldate = {2026-12-01}
+}
+
+@misc{fftw_accuracy,
+  author  = {Frigo, Matteo and Johnson, Steven G.},
+  title   = {{benchFFT}: {FFT} Accuracy Benchmark Methodology},
+  url     = {https://fftw.org/accuracy/method.html},
+  urldate = {2026-12-01}
+}
+
+@misc{fftw_speed,
+  author  = {Frigo, Matteo and Johnson, Steven G.},
+  title   = {{benchFFT}: {FFT} Speed Benchmark Methodology},
+  url     = {https://www.fftw.org/speed/method.html},
+  urldate = {2026-12-01}
+}
+
+@misc{jetson_super,
+  author  = {{NVIDIA}},
+  title   = {{NVIDIA} {Jetson} {Orin} {Nano} Developer Kit Gets a ``Super'' Boost},
+  year    = {2024},
+  url     = {https://developer.nvidia.com/blog/nvidia-jetson-orin-nano-developer-kit-gets-a-super-boost/},
+  urldate = {2026-12-01}
+}
+
+@misc{kurzus_ora2,
+  author  = {{University of Pannonia, GPU Programming course}},
+  title   = {Session 2: GPU\_class\_2\_2627.ipynb and session\_2.pdf (writing kernels with Numba, launch configuration, profiling) (in Hungarian)},
+  year    = {2026},
+  note    = {Moodle, semester 2026/27/1}
+}
+
+@misc{kurzus_ora4,
+  author  = {{University of Pannonia, GPU Programming course}},
+  title   = {Session 4: GPU\_class\_4.ipynb, reduction\_shared.ipynb, cuda\_histogram\_shared.ipynb and session\_4.pdf (shared memory, reduction) (in Hungarian)},
+  year    = {2026},
+  note    = {Moodle, semester 2026/27/1}
+}
+
+@misc{kurzus_ora5,
+  author  = {{University of Pannonia, GPU Programming course}},
+  title   = {Session 5: session\_5.pdf and stream\_graph\_demos.ipynb (roofline, coalescing, pinned memory, streams, CUDA Graph) (in Hungarian)},
+  year    = {2026},
+  note    = {Moodle, semester 2026/27/1}
+}
+
+@misc{kurzus_ora6,
+  author  = {{University of Pannonia, GPU Programming course}},
+  title   = {Session 6: session\_6.pdf and GPU\_libs.ipynb (cuFFT, CuPy) (in Hungarian)},
+  year    = {2026},
+  note    = {Moodle, semester 2026/27/1}
+}
+
+@misc{kth_dsp_lec5,
+  author  = {{KTH Royal Institute of Technology}},
+  title   = {Digital Signal Processing, Lecture 5: Spectral estimation (Bartlett, Welch, Blackman--Tukey), slide 50},
+  year    = {2012},
+  url     = {https://www.kth.se/social/upload/509a6a25f276541df1ebf553/lec5.pdf},
+  urldate = {2026-12-02}
+}
+
+@book{smith2011sasp,
+  author    = {Smith, Julius O.},
+  title     = {Spectral Audio Signal Processing: Welch's Method},
+  publisher = {W3K Publishing},
+  year      = {2011},
+  isbn      = {978-0-9745607-3-1},
+  url       = {https://ccrma.stanford.edu/~jos/sasp/Welch_s_Method.html},
+  urldate   = {2026-12-02}
+}
+
+@misc{nvidia_forum_malloc,
+  author  = {unrue},
+  title   = {cudamalloc slow on Kepler {K10}, post 6},
+  howpublished = {NVIDIA Developer Forums},
+  year    = {2014},
+  month   = oct,
+  url     = {https://forums.developer.nvidia.com/t/cudamalloc-slow-on-kepler-k10/35198/6},
+  urldate = {2026-12-02}
+}
+
+@techreport{heinzel2002,
+  author      = {Heinzel, Gerhard and R{\"u}diger, Albrecht and Schilling, Roland},
+  title       = {Spectrum and spectral density estimation by the {D}iscrete {F}ourier transform ({DFT}), including a comprehensive list of window functions and some new flat-top windows},
+  institution = {Max-Planck-Institut f{\"u}r Gravitationsphysik (Albert-Einstein-Institut), Teilinstitut Hannover},
+  year        = {2002},
+  month       = feb,
+  url         = {https://holometer.fnal.gov/GH_FFT.pdf},
+  urldate     = {2026-12-06}
+}
+
+@misc{meres_orin,
+  author  = {Hauber, Attila},
+  title   = {Own measurement: the executed notebook welch\_psd\_gpu.ipynb and the results/results.json it writes (Jetson Orin Nano Super, after a reboot and jetson\_clocks). The name given with a citation is a key in results.json},
+  url     = {https://github.com/atihauber/welch-psd-gpu/blob/main/welch_psd_gpu.ipynb},
+  year    = {2026},
+  month   = dec
+}
+
+@misc{meres_elotte,
+  author  = {Hauber, Attila},
+  title   = {Own measurement before introducing BufferPool: evidence/earlier\_runs/before\_bufferpool.ipynb (Jetson Orin Nano Super; notebook in Hungarian)},
+  url     = {https://github.com/atihauber/welch-psd-gpu/blob/main/evidence/earlier_runs/before_bufferpool.ipynb},
+  year    = {2026},
+  month   = dec
+}
+
+@misc{meres_regi,
+  author  = {Hauber, Attila},
+  title   = {Own measurement, an earlier full run: evidence/earlier\_runs/repeat\_run.ipynb (Jetson Orin Nano Super; notebook in Hungarian)},
+  url     = {https://github.com/atihauber/welch-psd-gpu/blob/main/evidence/earlier_runs/repeat_run.ipynb},
+  year    = {2026},
+  month   = dec
+}
+
+@article{goldberg1991,
+  author  = {Goldberg, David},
+  title   = {What every computer scientist should know about floating-point arithmetic},
+  journal = {ACM Computing Surveys},
+  volume  = {23},
+  number  = {1},
+  pages   = {5--48},
+  year    = {1991},
+  doi     = {10.1145/103162.103163}
+}
+
+@book{higham2002,
+  author    = {Higham, Nicholas J.},
+  title     = {Accuracy and Stability of Numerical Algorithms},
+  edition   = {2},
+  publisher = {SIAM},
+  address   = {Philadelphia},
+  year      = {2002},
+  doi       = {10.1137/1.9780898718027}
+}

@@ -1,0 +1,64 @@
+@startuml measurement_flow
+title One measurement (the notebook's measure() function)
+skinparam shadowing false
+skinparam defaultFontName Inter
+skinparam activity {
+  BackgroundColor white
+  BorderColor #444444
+  DiamondBackgroundColor white
+  DiamondBorderColor #444444
+}
+skinparam note {
+  BackgroundColor #F4F4F4
+  BorderColor #888888
+  FontSize 11
+}
+start
+' 
+' :Warm-up call: fn(x)
+' (JIT compilation, cuFFT plan, buffer allocation);
+:Warm-up run: fn(x);
+note right: JIT compilation, cuFFT plan, buffer allocation
+:cuda.synchronize();
+repeat
+  if (setup given?) then (yes)
+      ' :setup() and cuda.synchronize()
+    ' (outside the measured time: same starting state);
+    :setup(), cuda.synchronize();
+    note right
+      outside the measured time: every run
+      starts from the same state
+      ----
+      only in the managed variant:
+      np.copyto(m_xN, xN), otherwise after
+      the warm-up the data is already on the GPU
+      side and the measured time is unrealistically small
+    end note
+  '  there was no else branch
+  else (no)
+  endif
+  :t0 = perf_counter();
+  ' :fn(x)
+  ' (copies included);
+  :fn(x);
+  note right: including the copies
+  :cuda.synchronize();
+  '  :store the time: perf_counter() - t0;
+  :store run time: perf_counter() − t0;
+' 
+' repeat while (15 runs done?) is (no)
+' ->yes;
+repeat while (all repeats runs done?) is (no) not (yes)
+' 
+' :cleanup()
+' (free BufferPool, CuPy memory, FFT plan cache);
+:cleanup();
+note right: frees BufferPool, CuPy memory, FFT plan cache 
+:Result: median of the run times (ms); 
+ ' median of the 15 runs (ms);
+note right
+  repeats: 15 by default,
+  scipy: 3, sequential: 1
+end note
+stop
+@enduml

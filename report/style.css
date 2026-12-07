@@ -1,0 +1,92 @@
+/* Print stylesheet for report.pdf (WeasyPrint): A4, 11pt, 2.5 cm margins, page numbers. */
+@page {
+  size: A4;
+  margin: 2.5cm;
+  @bottom-center { content: counter(page) " / " counter(pages); font-size: 9pt; color: #555; }
+}
+@page :first { @bottom-center { content: none; } }
+
+html { font-size: 11pt; }
+body {
+  font-family: "Liberation Serif", "DejaVu Serif", serif;
+  line-height: 1.25;
+  color: #111;
+  background: #fff;
+  hyphens: auto;
+  text-align: justify;
+  margin: 0;
+  max-width: none;
+  padding: 0;
+}
+header#title-block-header { text-align: center; margin-bottom: 1.2em; }
+h1.title { font-size: 18pt; margin: 0 0 0.3em; }
+p.subtitle { font-size: 13pt; margin: 0 0 0.6em; }
+p.author { font-size: 12pt; font-weight: bold; margin: 0.2em 0; }
+p.date { font-size: 10pt; margin: 0.2em 0 1em; }
+div.abstract {
+  text-align: left; border: 2px solid #8a1c1c; background: #fbf1f1;
+  padding: 0.6em 0.9em; margin: 1em 0; font-size: 10.5pt;
+}
+div.abstract-title { font-weight: bold; color: #8a1c1c; margin-bottom: 0.3em; text-align: left; }
+nav#TOC { font-size: 10pt; margin-bottom: 1em; }
+nav#TOC > ul { padding-left: 0; }
+nav#TOC ul { list-style: none; padding-left: 1.2em; margin: 0.1em 0; }
+nav#TOC a { color: #111; text-decoration: none; }
+h1 { font-size: 15pt; margin: 1.3em 0 0.5em; page-break-after: avoid; border-bottom: 1px solid #999; }
+h2 { font-size: 12.5pt; margin: 1em 0 0.4em; page-break-after: avoid; }
+h3 { font-size: 11pt; margin: 0.8em 0 0.3em; page-break-after: avoid; }
+p { margin: 0.4em 0; orphans: 2; widows: 2; }
+code { font-family: "DejaVu Sans Mono", monospace; font-size: 9pt; hyphens: none; }
+table { border-collapse: collapse; margin: 0.6em 0; font-size: 9pt; width: 100%; text-align: left;
+        }
+tr { page-break-inside: avoid; }
+th, td { border: 1px solid #aaa; padding: 2px 4px; vertical-align: top; hyphens: auto; }
+th { background: #eee; }
+blockquote { margin: 0.6em 0; padding: 0.4em 0.8em; border-left: 4px solid #c08000;
+             background: #fff6e0; font-size: 10pt; }
+ol li, ul li { margin: 0.15em 0; }
+a { color: #1a4a8a; text-decoration: none; word-break: break-all; }
+section.refs, section.appendix { font-size: 9.5pt; }
+section.refs ol li { margin: 0.05em 0; }
+.formula { text-align: center; margin: 0.7em 0; font-size: 11.5pt; }
+figure { margin: 0.6em 0; text-align: center; page-break-inside: avoid; }
+figure img { max-width: 100%; height: auto; }
+figcaption { font-size: 9pt; color: #444; text-align: left; margin-top: 0.2em; }
+section.refs ol { columns: 2; column-gap: 2em; font-size: 8.5pt; padding-left: 0; list-style-position: inside; }
+section.refs ol li { break-inside: avoid; }
+section.appendix { font-size: 9pt; }
+nav#TOC a::after { content: leader('.') target-counter(attr(href), page); }
+nav#TOC li { display: block; }
+td:first-child, th:first-child { hyphens: none; white-space: nowrap; }
+
+/* pandoc citeproc (IEEE): number and entry on one line */
+div.csl-bib-body { font-size: 8.5pt; }
+div.csl-entry { display: flex; gap: 0.6em; margin: 0.15em 0; break-inside: avoid; }
+div.csl-left-margin { flex: 0 0 2.4em; }
+div.csl-right-inline { flex: 1; overflow-wrap: anywhere; }
+
+/* AsciiDoc-style admonition blocks: pandoc fenced divs, `::: note` (note) and `::: bug` (a bug I found) */
+div.note, div.bug {
+  margin: 0.7em 0; padding: 0.35em 0.8em 0.45em; font-size: 10pt;
+  border-left: 4px solid; break-inside: avoid; text-align: left;
+}
+div.note { border-color: #1a4a8a; background: #eef3fa; }
+div.bug { border-color: #a3461a; background: #fbf0ea; }
+div.note::before, div.bug::before {
+  display: block; font-family: "DejaVu Sans", sans-serif; font-size: 8pt; font-weight: bold;
+  letter-spacing: 0.06em; text-transform: uppercase; margin-bottom: 0.15em;
+}
+div.note::before { content: "Note"; color: #1a4a8a; }
+div.bug::before { content: "An interesting bug I ran into"; color: #a3461a; }
+div.note p, div.bug p { margin: 0.2em 0; }
+
+/* do not break a citation ([24]) at the end of a line */
+span.citation { white-space: nowrap; }
+
+/* No hyphenation in the reference list; URLs there may break anywhere, without a hyphen. */
+#refs { hyphens: manual; }
+#refs a { overflow-wrap: anywhere; }
+
+/* short tables: do not split across two pages (no header and single row left at the bottom of a page) */
+table { break-inside: avoid; }
+table > caption { break-after: avoid; break-inside: avoid; }

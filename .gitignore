@@ -1,0 +1,15 @@
+# input data (downloaded by the notebook)
+data/*
+!data/.gitkeep
+
+__pycache__/
+.ipynb_checkpoints/
+.vscode/
+
+# raw Nsight files and profiler leftovers the notebook writes into results/
+*.nsys-rep
+*.sqlite
+results/cupyx_profile*
+results/welch_streams_profile_cuda_api_sum*
+results/welch_streams_profile_cuda_gpu_kern_sum*
+results/welch_streams_profile_cuda_gpu_mem_time_sum*

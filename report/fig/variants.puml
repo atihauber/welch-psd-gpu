@@ -1,0 +1,27 @@
+' java -jar /opt/plantuml/plantuml.jar -tsvg variants.puml
+
+@startuml ""
+
+skinparam shadowing false
+skinparam defaultFontName Inter
+skinparam ArrowColor #444444
+skinparam rectangle {
+  BackgroundColor white
+  BorderColor #444444
+}
+left to right direction
+
+rectangle "basic\n----\n5 kernels + cuFFT,\npreallocated buffers" as basic
+rectangle "fused\n----\n2 kernels:\nprep + power_avg" as fused
+rectangle "pinned\n----\npage-locked\nhost memory" as pinned
+rectangle "streams\n----\n32-row chunks,\ncopy and compute overlap" as streams
+rectangle "graph\n----\nstream capture,\na single launch" as graph
+rectangle "managed\n----\nshared memory,\nno explicit copy" as managed
+
+basic --> fused : kernel fusion
+fused --> pinned : pinned memory
+pinned --> streams : chunking, several streams
+pinned --> graph : CUDA Graph
+fused --> managed : managed memory
+
+@enduml
