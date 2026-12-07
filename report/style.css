@@ -90,3 +90,36 @@ span.citation { white-space: nowrap; }
 /* short tables: do not split across two pages (no header and single row left at the bottom of a page) */
 table { break-inside: avoid; }
 table > caption { break-after: avoid; break-inside: avoid; }
+
+/* Web page (docs/index.html): a readable column instead of the full window width; print is unaffected */
+@media screen {
+  html { font-size: 17px; background: #f6f6f4; }
+  body {
+    max-width: 48rem; margin: 0 auto; padding: 2.5rem 2rem 4rem;
+    line-height: 1.55; text-align: left; hyphens: manual; background: #fff;
+    box-shadow: 0 0 0 1px #e4e4e0;
+  }
+  h1.title { font-size: 1.9rem; line-height: 1.25; }
+  p.subtitle { font-size: 1.1rem; }
+  p.author { font-size: 1rem; }
+  p.date { font-size: 0.9rem; color: #555; }
+  h2 { font-size: 1.35rem; margin-top: 2.2em; }
+  h3 { font-size: 1.1rem; }
+  p { margin: 0.7em 0; }
+  code { font-size: 0.85em; }
+  pre { overflow-x: auto; background: #f7f7f5; padding: 0.6em 0.8em; font-size: 0.85rem; line-height: 1.4; }
+  pre code { font-size: inherit; }
+  table { font-size: 0.85rem; display: block; overflow-x: auto; width: auto; max-width: 100%; }
+  table > caption { display: block; }
+  th, td { padding: 4px 8px; }
+  figure { margin: 1.5em 0; }
+  figcaption { font-size: 0.85rem; line-height: 1.45; }
+  div.note, div.bug { font-size: 0.92rem; padding: 0.6em 1em; }
+  div.csl-bib-body { font-size: 0.8rem; }
+  .katex-display { overflow-x: auto; overflow-y: hidden; }
+}
+@media screen and (max-width: 40rem) {
+  html { font-size: 16px; }
+  body { padding: 1.2rem 1rem 3rem; }
+  figure img { width: 100% !important; }
+}
