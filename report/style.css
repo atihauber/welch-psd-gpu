@@ -77,7 +77,7 @@ div.note::before, div.bug::before {
   letter-spacing: 0.06em; text-transform: uppercase; margin-bottom: 0.15em;
 }
 div.note::before { content: "Note"; color: #1a4a8a; }
-div.bug::before { content: "An interesting bug I ran into"; color: #a3461a; }
+div.bug::before { content: "Lessons learnt"; color: #a3461a; }
 div.note p, div.bug p { margin: 0.2em 0; }
 
 /* do not break a citation ([24]) at the end of a line */
